@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery with Filters</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📸 Image Gallery</div>
+        <div class="nav-actions">
+            <button id="upload-btn" class="upload-btn">📤 Upload Images</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search images...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All Images</button>
+                    <button class="filter-btn" data-category="nature">Nature</button>
+                    <button class="filter-btn" data-category="people">People</button>
+                    <button class="filter-btn" data-category="travel">Travel</button>
+                    <button class="filter-btn" data-category="food">Food</button>
+                    <button class="filter-btn" data-category="architecture">Architecture</button>
+                    <button class="filter-btn" data-category="other">Other</button>
+                </div>
+            </div>
+            
+            <div class="sort-section">
+                <h3>Sort By</h3>
+                <select id="sort-select">
+                    <option value="date-desc">Newest First</option>
+                    <option value="date-asc">Oldest First</option>
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                    <option value="size-desc">Largest First</option>
+                    <option value="size-asc">Smallest First</option>
+                </select>
+            </div>
+            
+            <div class="stats-section">
+                <h3>Statistics</h3>
+                <div class="stat-item">
+                    <span>Total Images:</span>
+                    <span id="total-images">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Categories:</span>
+                    <span id="total-categories">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Storage Used:</span>
+                    <span id="storage-used">0 MB</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="gallery-header">
+                <h2 id="section-title">All Images</h2>
+                <div class="view-controls">
+                    <div class="view-toggle">
+                        <button id="grid-view" class="view-btn active">⊞</button>
+                        <button id="list-view" class="view-btn">☰</button>
+                    </div>
+                    <select id="grid-size">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="gallery-container" class="gallery-grid medium">
+                <div class="empty-state">
+                    <div class="empty-icon">🖼️</div>
+                    <h3>No images yet</h3>
+                    <p>Upload your first image to get started</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Images</h2>
+                <button id="close-upload" class="close-btn">✕</button>
+            </div>
+            
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📤</div>
+                <p>Drag & drop images here or click to browse</p>
+                <input type="file" id="file-input" multiple accept="image/*" hidden>
+                <button type="button" id="browse-btn">Browse Files</button>
+            </div>
+            
+            <div id="upload-preview" class="upload-preview"></div>
+            
+            <div class="modal-actions">
+                <button type="button" id="cancel-upload">Cancel</button>
+                <button type="button" id="confirm-upload">Upload Images</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="preview-title"></h2>
+                <div class="preview-actions">
+                    <button id="edit-image-btn">✏️ Edit</button>
+                    <button id="download-image-btn">⬇️ Download</button>
+                    <button id="delete-image-btn">🗑️ Delete</button>
+                    <button id="close-preview" class="close-btn">✕</button>
+                </div>
+            </div>
+            
+            <div class="preview-content">
+                <img id="preview-image" src="" alt="">
+                <div class="image-info">
+                    <div class="info-item">
+                        <span>Category:</span>
+                        <select id="edit-category">
+                            <option value="nature">Nature</option>
+                            <option value="people">People</option>
+                            <option value="travel">Travel</option>
+                            <option value="food">Food</option>
+                            <option value="architecture">Architecture</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <span>Name:</span>
+                        <input type="text" id="edit-name" placeholder="Image name">
+                    </div>
+                    <div class="info-item">
+                        <span>Description:</span>
+                        <textarea id="edit-description" placeholder="Add description..."></textarea>
+                    </div>
+                    <div class="info-item">
+                        <span>Tags:</span>
+                        <input type="text" id="edit-tags" placeholder="Add tags (comma separated)">
+                    </div>
+                    <div class="info-item">
+                        <span>Date:</span>
+                        <span id="image-date"></span>
+                    </div>
+                    <div class="info-item">
+                        <span>Size:</span>
+                        <span id="image-size"></span>
+                    </div>
+                    <div class="info-item">
+                        <span>Dimensions:</span>
+                        <span id="image-dimensions"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-navigation">
+                <button id="prev-image">← Previous</button>
+                <span id="image-counter">1 of 10</span>
+                <button id="next-image">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
